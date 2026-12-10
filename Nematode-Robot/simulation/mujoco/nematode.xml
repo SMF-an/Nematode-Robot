@@ -1,0 +1,154 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mujoco model="one_axis_bioinspired_nematode">
+  <compiler angle="radian" meshdir="D:\code\python\C.elegans\Nematode-Robot\1D Nematode Components" autolimits="true" />
+  <option timestep="0.002" integrator="implicitfast" gravity="0 0 -9.81" cone="elliptic" />
+  <default>
+    <joint damping="0.03" armature="0.005" />
+    <geom friction="0.4 0.01 0.0001" condim="3" />
+  </default>
+  <asset>
+    <mesh name="segment" file="1D Servo Segment.stl" scale="0.001 0.001 0.001" refpos="0 0 0" inertia="shell" />
+    <mesh name="base_plate" file="Servo Base Plate.stl" scale="0.001 0.001 0.001" refpos="0 0 0" inertia="shell" />
+    <mesh name="wheel_rail" file="Wheel Rail.stl" scale="0.001 0.001 0.001" refpos="0 0 0" inertia="shell" />
+    <mesh name="tail_mount" file="Tail Servo Mount.stl" scale="0.001 0.001 0.001" refpos="0 0 0" inertia="shell" />
+    <mesh name="tail_cap" file="Tail Cap.stl" scale="0.001 0.001 0.001" refpos="0 0 0" inertia="shell" />
+    <mesh name="nose_mount" file="Nose Servo Mount.stl" scale="0.001 0.001 0.001" refpos="0 0 0" inertia="shell" />
+    <mesh name="nose_cap" file="Nose Cap.stl" scale="0.001 0.001 0.001" refpos="0 0 0" inertia="shell" />
+    <mesh name="passive_scales" file="Passive Scales.stl" scale="0.001 0.001 0.001" refpos="0 0 0" inertia="shell" />
+  </asset>
+  <worldbody>
+    <light name="key_light" pos="0 0 2" dir="0 0 -1" />
+    <geom name="ground" type="plane" size="5 5 0.1" rgba="0.88 0.90 0.92 1" friction="0.4 0.01 0.0001" />
+    <body name="link_0" pos="-0.37500 0 0.05900">
+      <joint name="root_free" type="free" />
+      <inertial pos="0.01875 0 -0.0240" mass="0.080" diaginertia="0.000032 0.000036 0.000016" />
+      <geom name="collision_0" type="box" pos="0.01875 0 -0.0240" size="0.01875 0.0155 0.0300" rgba="0.30 0.34 0.38 0" group="3" friction="0.4 0.01 0.0001" condim="3" solref="0.01 1" solimp="0.95 0.99 0.001" />
+      <geom name="visual_tail_mount" type="mesh" mesh="tail_mount" pos="0 0 0" quat="0.70710678 0.70710678 0 0" rgba="0.88 0.66 0.12 1" contype="0" conaffinity="0" group="1" />
+      <geom name="visual_tail_cap" type="mesh" mesh="tail_cap" pos="-0.046494 0.008011 -0.029" quat="0.70710678 0.70710678 0 0" rgba="0.88 0.66 0.12 1" contype="0" conaffinity="0" group="1" />
+      <body name="link_1" pos="0.03750 0 0">
+        <joint name="joint_1" type="hinge" axis="0 0 1" range="-1.40 1.40" limited="true" />
+        <inertial pos="0.0375 0 -0.0240" mass="0.150" diaginertia="0.000060 0.000119 0.000083" />
+        <geom name="collision_1" type="box" pos="0.0375 0 -0.0240" size="0.0375 0.0155 0.0300" rgba="0.30 0.34 0.38 0" group="3" friction="0.4 0.01 0.0001" condim="3" solref="0.01 1" solimp="0.95 0.99 0.001" />
+        <geom name="visual_segment_1" type="mesh" mesh="segment" pos="0 0 0" quat="0.70710678 0.70710678 0 0" rgba="0.88 0.66 0.12 1" contype="0" conaffinity="0" group="1" />
+        <geom name="visual_base_1" type="mesh" mesh="base_plate" pos="0 0 0" quat="0.70710678 0.70710678 0 0" rgba="0.88 0.66 0.12 1" contype="0" conaffinity="0" group="1" />
+        <geom name="visual_scales_1" type="mesh" mesh="passive_scales" pos="-0.0905 -0.009 -0.028" quat="0.70710678 0.70710678 0 0" rgba="0.88 0.66 0.12 1" contype="0" conaffinity="0" group="1" />
+        <geom name="scale_contact_1" type="box" pos="0 0 -0.056" size="0.02775 0.01565 0.003" rgba="0.30 0.34 0.38 0" group="3" friction="1.0 0.01 0.0001" condim="3" solref="0.01 1" solimp="0.95 0.99 0.001" />
+        <geom name="visual_servo_1" type="box" pos="-0.00965 0.00500 -0.020" size="0.02035 0.00985 0.02145" rgba="0.12 0.13 0.15 1" contype="0" conaffinity="0" group="2" />
+        <body name="link_2" pos="0.07500 0 0">
+          <joint name="joint_2" type="hinge" axis="0 0 1" range="-1.40 1.40" limited="true" />
+          <inertial pos="0.0375 0 -0.0240" mass="0.150" diaginertia="0.000060 0.000119 0.000083" />
+          <geom name="collision_2" type="box" pos="0.0375 0 -0.0240" size="0.0375 0.0155 0.0300" rgba="0.30 0.34 0.38 0" group="3" friction="0.4 0.01 0.0001" condim="3" solref="0.01 1" solimp="0.95 0.99 0.001" />
+          <geom name="visual_segment_2" type="mesh" mesh="segment" pos="0 0 0" quat="0.70710678 0.70710678 0 0" rgba="0.88 0.66 0.12 1" contype="0" conaffinity="0" group="1" />
+          <geom name="visual_base_2" type="mesh" mesh="base_plate" pos="0 0 0" quat="0.70710678 0.70710678 0 0" rgba="0.88 0.66 0.12 1" contype="0" conaffinity="0" group="1" />
+          <geom name="visual_scales_2" type="mesh" mesh="passive_scales" pos="-0.0905 -0.009 -0.028" quat="0.70710678 0.70710678 0 0" rgba="0.88 0.66 0.12 1" contype="0" conaffinity="0" group="1" />
+          <geom name="scale_contact_2" type="box" pos="0 0 -0.056" size="0.02775 0.01565 0.003" rgba="0.30 0.34 0.38 0" group="3" friction="1.0 0.01 0.0001" condim="3" solref="0.01 1" solimp="0.95 0.99 0.001" />
+          <geom name="visual_servo_2" type="box" pos="-0.00965 0.00500 -0.020" size="0.02035 0.00985 0.02145" rgba="0.12 0.13 0.15 1" contype="0" conaffinity="0" group="2" />
+          <body name="link_3" pos="0.07500 0 0">
+            <joint name="joint_3" type="hinge" axis="0 0 1" range="-1.40 1.40" limited="true" />
+            <inertial pos="0.0375 0 -0.0240" mass="0.150" diaginertia="0.000060 0.000119 0.000083" />
+            <geom name="collision_3" type="box" pos="0.0375 0 -0.0240" size="0.0375 0.0155 0.0300" rgba="0.30 0.34 0.38 0" group="3" friction="0.4 0.01 0.0001" condim="3" solref="0.01 1" solimp="0.95 0.99 0.001" />
+            <geom name="visual_segment_3" type="mesh" mesh="segment" pos="0 0 0" quat="0.70710678 0.70710678 0 0" rgba="0.88 0.66 0.12 1" contype="0" conaffinity="0" group="1" />
+            <geom name="visual_base_3" type="mesh" mesh="base_plate" pos="0 0 0" quat="0.70710678 0.70710678 0 0" rgba="0.88 0.66 0.12 1" contype="0" conaffinity="0" group="1" />
+            <geom name="visual_scales_3" type="mesh" mesh="passive_scales" pos="-0.0905 -0.009 -0.028" quat="0.70710678 0.70710678 0 0" rgba="0.88 0.66 0.12 1" contype="0" conaffinity="0" group="1" />
+            <geom name="scale_contact_3" type="box" pos="0 0 -0.056" size="0.02775 0.01565 0.003" rgba="0.30 0.34 0.38 0" group="3" friction="1.0 0.01 0.0001" condim="3" solref="0.01 1" solimp="0.95 0.99 0.001" />
+            <geom name="visual_servo_3" type="box" pos="-0.00965 0.00500 -0.020" size="0.02035 0.00985 0.02145" rgba="0.12 0.13 0.15 1" contype="0" conaffinity="0" group="2" />
+            <body name="link_4" pos="0.07500 0 0">
+              <joint name="joint_4" type="hinge" axis="0 0 1" range="-1.40 1.40" limited="true" />
+              <inertial pos="0.0375 0 -0.0240" mass="0.150" diaginertia="0.000060 0.000119 0.000083" />
+              <geom name="collision_4" type="box" pos="0.0375 0 -0.0240" size="0.0375 0.0155 0.0300" rgba="0.30 0.34 0.38 0" group="3" friction="0.4 0.01 0.0001" condim="3" solref="0.01 1" solimp="0.95 0.99 0.001" />
+              <geom name="visual_segment_4" type="mesh" mesh="segment" pos="0 0 0" quat="0.70710678 0.70710678 0 0" rgba="0.88 0.66 0.12 1" contype="0" conaffinity="0" group="1" />
+              <geom name="visual_base_4" type="mesh" mesh="base_plate" pos="0 0 0" quat="0.70710678 0.70710678 0 0" rgba="0.88 0.66 0.12 1" contype="0" conaffinity="0" group="1" />
+              <geom name="visual_scales_4" type="mesh" mesh="passive_scales" pos="-0.0905 -0.009 -0.028" quat="0.70710678 0.70710678 0 0" rgba="0.88 0.66 0.12 1" contype="0" conaffinity="0" group="1" />
+              <geom name="scale_contact_4" type="box" pos="0 0 -0.056" size="0.02775 0.01565 0.003" rgba="0.30 0.34 0.38 0" group="3" friction="1.0 0.01 0.0001" condim="3" solref="0.01 1" solimp="0.95 0.99 0.001" />
+              <geom name="visual_servo_4" type="box" pos="-0.00965 0.00500 -0.020" size="0.02035 0.00985 0.02145" rgba="0.12 0.13 0.15 1" contype="0" conaffinity="0" group="2" />
+              <body name="link_5" pos="0.07500 0 0">
+                <joint name="joint_5" type="hinge" axis="0 0 1" range="-1.40 1.40" limited="true" />
+                <inertial pos="0.0375 0 -0.0240" mass="0.150" diaginertia="0.000060 0.000119 0.000083" />
+                <geom name="collision_5" type="box" pos="0.0375 0 -0.0240" size="0.0375 0.0155 0.0300" rgba="0.30 0.34 0.38 0" group="3" friction="0.4 0.01 0.0001" condim="3" solref="0.01 1" solimp="0.95 0.99 0.001" />
+                <geom name="visual_segment_5" type="mesh" mesh="segment" pos="0 0 0" quat="0.70710678 0.70710678 0 0" rgba="0.88 0.66 0.12 1" contype="0" conaffinity="0" group="1" />
+                <geom name="visual_base_5" type="mesh" mesh="base_plate" pos="0 0 0" quat="0.70710678 0.70710678 0 0" rgba="0.88 0.66 0.12 1" contype="0" conaffinity="0" group="1" />
+                <geom name="visual_scales_5" type="mesh" mesh="passive_scales" pos="-0.0905 -0.009 -0.028" quat="0.70710678 0.70710678 0 0" rgba="0.88 0.66 0.12 1" contype="0" conaffinity="0" group="1" />
+                <geom name="scale_contact_5" type="box" pos="0 0 -0.056" size="0.02775 0.01565 0.003" rgba="0.30 0.34 0.38 0" group="3" friction="1.0 0.01 0.0001" condim="3" solref="0.01 1" solimp="0.95 0.99 0.001" />
+                <geom name="visual_servo_5" type="box" pos="-0.00965 0.00500 -0.020" size="0.02035 0.00985 0.02145" rgba="0.12 0.13 0.15 1" contype="0" conaffinity="0" group="2" />
+                <body name="link_6" pos="0.07500 0 0">
+                  <joint name="joint_6" type="hinge" axis="0 0 1" range="-1.40 1.40" limited="true" />
+                  <inertial pos="0.0375 0 -0.0240" mass="0.150" diaginertia="0.000060 0.000119 0.000083" />
+                  <geom name="collision_6" type="box" pos="0.0375 0 -0.0240" size="0.0375 0.0155 0.0300" rgba="0.30 0.34 0.38 0" group="3" friction="0.4 0.01 0.0001" condim="3" solref="0.01 1" solimp="0.95 0.99 0.001" />
+                  <geom name="visual_segment_6" type="mesh" mesh="segment" pos="0 0 0" quat="0.70710678 0.70710678 0 0" rgba="0.88 0.66 0.12 1" contype="0" conaffinity="0" group="1" />
+                  <geom name="visual_base_6" type="mesh" mesh="base_plate" pos="0 0 0" quat="0.70710678 0.70710678 0 0" rgba="0.88 0.66 0.12 1" contype="0" conaffinity="0" group="1" />
+                  <geom name="visual_scales_6" type="mesh" mesh="passive_scales" pos="-0.0905 -0.009 -0.028" quat="0.70710678 0.70710678 0 0" rgba="0.88 0.66 0.12 1" contype="0" conaffinity="0" group="1" />
+                  <geom name="scale_contact_6" type="box" pos="0 0 -0.056" size="0.02775 0.01565 0.003" rgba="0.30 0.34 0.38 0" group="3" friction="1.0 0.01 0.0001" condim="3" solref="0.01 1" solimp="0.95 0.99 0.001" />
+                  <geom name="visual_servo_6" type="box" pos="-0.00965 0.00500 -0.020" size="0.02035 0.00985 0.02145" rgba="0.12 0.13 0.15 1" contype="0" conaffinity="0" group="2" />
+                  <body name="link_7" pos="0.07500 0 0">
+                    <joint name="joint_7" type="hinge" axis="0 0 1" range="-1.40 1.40" limited="true" />
+                    <inertial pos="0.0375 0 -0.0240" mass="0.150" diaginertia="0.000060 0.000119 0.000083" />
+                    <geom name="collision_7" type="box" pos="0.0375 0 -0.0240" size="0.0375 0.0155 0.0300" rgba="0.30 0.34 0.38 0" group="3" friction="0.4 0.01 0.0001" condim="3" solref="0.01 1" solimp="0.95 0.99 0.001" />
+                    <geom name="visual_segment_7" type="mesh" mesh="segment" pos="0 0 0" quat="0.70710678 0.70710678 0 0" rgba="0.88 0.66 0.12 1" contype="0" conaffinity="0" group="1" />
+                    <geom name="visual_base_7" type="mesh" mesh="base_plate" pos="0 0 0" quat="0.70710678 0.70710678 0 0" rgba="0.88 0.66 0.12 1" contype="0" conaffinity="0" group="1" />
+                    <geom name="visual_scales_7" type="mesh" mesh="passive_scales" pos="-0.0905 -0.009 -0.028" quat="0.70710678 0.70710678 0 0" rgba="0.88 0.66 0.12 1" contype="0" conaffinity="0" group="1" />
+                    <geom name="scale_contact_7" type="box" pos="0 0 -0.056" size="0.02775 0.01565 0.003" rgba="0.30 0.34 0.38 0" group="3" friction="1.0 0.01 0.0001" condim="3" solref="0.01 1" solimp="0.95 0.99 0.001" />
+                    <geom name="visual_servo_7" type="box" pos="-0.00965 0.00500 -0.020" size="0.02035 0.00985 0.02145" rgba="0.12 0.13 0.15 1" contype="0" conaffinity="0" group="2" />
+                    <body name="link_8" pos="0.07500 0 0">
+                      <joint name="joint_8" type="hinge" axis="0 0 1" range="-1.40 1.40" limited="true" />
+                      <inertial pos="0.0375 0 -0.0240" mass="0.150" diaginertia="0.000060 0.000119 0.000083" />
+                      <geom name="collision_8" type="box" pos="0.0375 0 -0.0240" size="0.0375 0.0155 0.0300" rgba="0.30 0.34 0.38 0" group="3" friction="0.4 0.01 0.0001" condim="3" solref="0.01 1" solimp="0.95 0.99 0.001" />
+                      <geom name="visual_segment_8" type="mesh" mesh="segment" pos="0 0 0" quat="0.70710678 0.70710678 0 0" rgba="0.88 0.66 0.12 1" contype="0" conaffinity="0" group="1" />
+                      <geom name="visual_base_8" type="mesh" mesh="base_plate" pos="0 0 0" quat="0.70710678 0.70710678 0 0" rgba="0.88 0.66 0.12 1" contype="0" conaffinity="0" group="1" />
+                      <geom name="visual_scales_8" type="mesh" mesh="passive_scales" pos="-0.0905 -0.009 -0.028" quat="0.70710678 0.70710678 0 0" rgba="0.88 0.66 0.12 1" contype="0" conaffinity="0" group="1" />
+                      <geom name="scale_contact_8" type="box" pos="0 0 -0.056" size="0.02775 0.01565 0.003" rgba="0.30 0.34 0.38 0" group="3" friction="1.0 0.01 0.0001" condim="3" solref="0.01 1" solimp="0.95 0.99 0.001" />
+                      <geom name="visual_servo_8" type="box" pos="-0.00965 0.00500 -0.020" size="0.02035 0.00985 0.02145" rgba="0.12 0.13 0.15 1" contype="0" conaffinity="0" group="2" />
+                      <body name="link_9" pos="0.07500 0 0">
+                        <joint name="joint_9" type="hinge" axis="0 0 1" range="-1.40 1.40" limited="true" />
+                        <inertial pos="0.0375 0 -0.0240" mass="0.150" diaginertia="0.000060 0.000119 0.000083" />
+                        <geom name="collision_9" type="box" pos="0.0375 0 -0.0240" size="0.0375 0.0155 0.0300" rgba="0.30 0.34 0.38 0" group="3" friction="0.4 0.01 0.0001" condim="3" solref="0.01 1" solimp="0.95 0.99 0.001" />
+                        <geom name="visual_segment_9" type="mesh" mesh="segment" pos="0 0 0" quat="0.70710678 0.70710678 0 0" rgba="0.88 0.66 0.12 1" contype="0" conaffinity="0" group="1" />
+                        <geom name="visual_base_9" type="mesh" mesh="base_plate" pos="0 0 0" quat="0.70710678 0.70710678 0 0" rgba="0.88 0.66 0.12 1" contype="0" conaffinity="0" group="1" />
+                        <geom name="visual_scales_9" type="mesh" mesh="passive_scales" pos="-0.0905 -0.009 -0.028" quat="0.70710678 0.70710678 0 0" rgba="0.88 0.66 0.12 1" contype="0" conaffinity="0" group="1" />
+                        <geom name="scale_contact_9" type="box" pos="0 0 -0.056" size="0.02775 0.01565 0.003" rgba="0.30 0.34 0.38 0" group="3" friction="1.0 0.01 0.0001" condim="3" solref="0.01 1" solimp="0.95 0.99 0.001" />
+                        <geom name="visual_servo_9" type="box" pos="-0.00965 0.00500 -0.020" size="0.02035 0.00985 0.02145" rgba="0.12 0.13 0.15 1" contype="0" conaffinity="0" group="2" />
+                        <body name="link_10" pos="0.07500 0 0">
+                          <joint name="joint_10" type="hinge" axis="0 0 1" range="-1.40 1.40" limited="true" />
+                          <inertial pos="0.01875 0 -0.0240" mass="0.080" diaginertia="0.000032 0.000036 0.000016" />
+                          <geom name="collision_10" type="box" pos="0.01875 0 -0.0240" size="0.01875 0.0155 0.0300" rgba="0.30 0.34 0.38 0" group="3" friction="0.4 0.01 0.0001" condim="3" solref="0.01 1" solimp="0.95 0.99 0.001" />
+                          <geom name="visual_nose_mount" type="mesh" mesh="nose_mount" pos="0 0.0155 -0.024" quat="0.70710678 0.70710678 0 0" rgba="0.88 0.66 0.12 1" contype="0" conaffinity="0" group="1" />
+                          <geom name="visual_nose_cap" type="mesh" mesh="nose_cap" pos="0.06921 -0.008011 -0.027" quat="0 0 0.70710678 0.70710678" rgba="0.88 0.66 0.12 1" contype="0" conaffinity="0" group="1" />
+                          <geom name="visual_scales_10" type="mesh" mesh="passive_scales" pos="-0.0905 -0.009 -0.028" quat="0.70710678 0.70710678 0 0" rgba="0.88 0.66 0.12 1" contype="0" conaffinity="0" group="1" />
+                          <geom name="scale_contact_10" type="box" pos="0 0 -0.056" size="0.02775 0.01565 0.003" rgba="0.30 0.34 0.38 0" group="3" friction="1.0 0.01 0.0001" condim="3" solref="0.01 1" solimp="0.95 0.99 0.001" />
+                          <geom name="visual_servo_10" type="box" pos="0.00000 0.00000 -0.020" size="0.02035 0.00985 0.02145" rgba="0.12 0.13 0.15 1" contype="0" conaffinity="0" group="2" />
+                        </body>
+                      </body>
+                    </body>
+                  </body>
+                </body>
+              </body>
+            </body>
+          </body>
+        </body>
+      </body>
+    </body>
+  </worldbody>
+  <contact>
+    <pair name="ground_scale_1" geom1="ground" geom2="scale_contact_1" condim="3" friction="1.0 0.2 0.01 0.0001 0.0001" />
+    <pair name="ground_scale_2" geom1="ground" geom2="scale_contact_2" condim="3" friction="1.0 0.2 0.01 0.0001 0.0001" />
+    <pair name="ground_scale_3" geom1="ground" geom2="scale_contact_3" condim="3" friction="1.0 0.2 0.01 0.0001 0.0001" />
+    <pair name="ground_scale_4" geom1="ground" geom2="scale_contact_4" condim="3" friction="1.0 0.2 0.01 0.0001 0.0001" />
+    <pair name="ground_scale_5" geom1="ground" geom2="scale_contact_5" condim="3" friction="1.0 0.2 0.01 0.0001 0.0001" />
+    <pair name="ground_scale_6" geom1="ground" geom2="scale_contact_6" condim="3" friction="1.0 0.2 0.01 0.0001 0.0001" />
+    <pair name="ground_scale_7" geom1="ground" geom2="scale_contact_7" condim="3" friction="1.0 0.2 0.01 0.0001 0.0001" />
+    <pair name="ground_scale_8" geom1="ground" geom2="scale_contact_8" condim="3" friction="1.0 0.2 0.01 0.0001 0.0001" />
+    <pair name="ground_scale_9" geom1="ground" geom2="scale_contact_9" condim="3" friction="1.0 0.2 0.01 0.0001 0.0001" />
+    <pair name="ground_scale_10" geom1="ground" geom2="scale_contact_10" condim="3" friction="1.0 0.2 0.01 0.0001 0.0001" />
+  </contact>
+  <actuator>
+    <position name="servo_1" joint="joint_1" kp="12" kv="0.4" ctrllimited="true" ctrlrange="-0.80 0.80" forcelimited="true" forcerange="-0.8 0.8" />
+    <position name="servo_2" joint="joint_2" kp="12" kv="0.4" ctrllimited="true" ctrlrange="-0.80 0.80" forcelimited="true" forcerange="-0.8 0.8" />
+    <position name="servo_3" joint="joint_3" kp="12" kv="0.4" ctrllimited="true" ctrlrange="-0.80 0.80" forcelimited="true" forcerange="-0.8 0.8" />
+    <position name="servo_4" joint="joint_4" kp="12" kv="0.4" ctrllimited="true" ctrlrange="-0.80 0.80" forcelimited="true" forcerange="-0.8 0.8" />
+    <position name="servo_5" joint="joint_5" kp="12" kv="0.4" ctrllimited="true" ctrlrange="-0.80 0.80" forcelimited="true" forcerange="-0.8 0.8" />
+    <position name="servo_6" joint="joint_6" kp="12" kv="0.4" ctrllimited="true" ctrlrange="-0.80 0.80" forcelimited="true" forcerange="-0.8 0.8" />
+    <position name="servo_7" joint="joint_7" kp="12" kv="0.4" ctrllimited="true" ctrlrange="-0.80 0.80" forcelimited="true" forcerange="-0.8 0.8" />
+    <position name="servo_8" joint="joint_8" kp="12" kv="0.4" ctrllimited="true" ctrlrange="-0.80 0.80" forcelimited="true" forcerange="-0.8 0.8" />
+    <position name="servo_9" joint="joint_9" kp="12" kv="0.4" ctrllimited="true" ctrlrange="-0.80 0.80" forcelimited="true" forcerange="-0.8 0.8" />
+    <position name="servo_10" joint="joint_10" kp="12" kv="0.4" ctrllimited="true" ctrlrange="-0.80 0.80" forcelimited="true" forcerange="-0.8 0.8" />
+  </actuator>
+</mujoco>

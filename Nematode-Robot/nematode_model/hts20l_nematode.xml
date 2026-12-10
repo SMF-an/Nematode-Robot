@@ -1,0 +1,353 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mujoco model="HTS20L_1D_final_print">
+  <compiler angle="radian" meshdir="meshes" inertiafromgeom="false" />
+  <option timestep="0.001" integrator="implicitfast" iterations="60" gravity="0 0 -9.81" />
+  <visual>
+    <global offwidth="1280" offheight="720" />
+  </visual>
+  <default>
+    <default class="visual">
+      <geom type="mesh" contype="0" conaffinity="0" group="0" />
+    </default>
+    <default class="chassis_contact">
+      <geom type="box" contype="4" conaffinity="5" group="3" rgba="0.3 0.45 0.6 0" friction="0.55 0.001 0.0001" />
+    </default>
+  </default>
+  <asset>
+    <mesh name="nosemount" file="nosemount.stl" scale="0.001 0.001 0.001" />
+    <mesh name="nosecap" file="nosecap.stl" scale="0.001 0.001 0.001" />
+    <mesh name="bearingouter_nose" file="bearingouter_nose.stl" scale="0.001 0.001 0.001" />
+    <mesh name="rotor_nose" file="rotor_nose.stl" scale="0.001 0.001 0.001" />
+    <mesh name="horn_nose" file="horn_nose.stl" scale="0.001 0.001 0.001" />
+    <mesh name="hornscrew_nose" file="hornscrew_nose.stl" scale="0.001 0.001 0.001" />
+    <mesh name="wheelrail_nose" file="wheelrail_nose.stl" scale="0.001 0.001 0.001" />
+    <mesh name="wheelscrew_nose" file="wheelscrew_nose.stl" scale="0.001 0.001 0.001" />
+    <mesh name="wheel" file="wheel.stl" scale="0.001 0.001 0.001" />
+    <mesh name="body" file="body.stl" scale="0.001 0.001 0.001" />
+    <mesh name="bearinginner_nose" file="bearinginner_nose.stl" scale="0.001 0.001 0.001" />
+    <mesh name="housing" file="housing.stl" scale="0.001 0.001 0.001" />
+    <mesh name="uppercover" file="uppercover.stl" scale="0.001 0.001 0.001" />
+    <mesh name="base" file="base.stl" scale="0.001 0.001 0.001" />
+    <mesh name="bearingouter" file="bearingouter.stl" scale="0.001 0.001 0.001" />
+    <mesh name="rotor" file="rotor.stl" scale="0.001 0.001 0.001" />
+    <mesh name="horn" file="horn.stl" scale="0.001 0.001 0.001" />
+    <mesh name="hornscrew" file="hornscrew.stl" scale="0.001 0.001 0.001" />
+    <mesh name="wheelrail" file="wheelrail.stl" scale="0.001 0.001 0.001" />
+    <mesh name="wheelscrew" file="wheelscrew.stl" scale="0.001 0.001 0.001" />
+    <mesh name="bearinginner" file="bearinginner.stl" scale="0.001 0.001 0.001" />
+    <mesh name="tailmount" file="tailmount.stl" scale="0.001 0.001 0.001" />
+    <mesh name="tailcap" file="tailcap.stl" scale="0.001 0.001 0.001" />
+    <texture name="skybox" type="skybox" builtin="gradient" rgb1="0.52 0.76 1" rgb2="0.94 0.98 1" width="512" height="512" />
+    <texture name="checker" type="2d" builtin="checker" rgb1="0.78 0.81 0.84" rgb2="0.91 0.93 0.95" width="128" height="128" />
+    <material name="ground_mat" texture="checker" texrepeat="6 6" />
+  </asset>
+  <worldbody>
+    <light name="food_light" pos="0 0 0.55" dir="0 0 -1" diffuse="1 0.72 0.28" ambient="0.08 0.04 0.01" specular="0.2 0.12 0.03" cutoff="75" exponent="1" castshadow="false" active="false" />
+    <geom name="floor" type="plane" size="4 4 0.02" contype="1" conaffinity="6" material="ground_mat" friction="0.85 0.003 0.0001" />
+    <geom name="food_source_marker" type="sphere" pos="0 0 0.035" size="0.035" rgba="1 0.63 0.12 0" contype="0" conaffinity="0" group="1" />
+    <camera name="overview" pos="-0.39 -0.65 0.75" xyaxes="1 0 0  0 0.755 0.655" />
+    <camera name="top" pos="-0.37 0 1.15" xyaxes="1 0 0  0 1 0" />
+    <body name="link_00" pos="0 0 0.0491500011">
+      <inertial pos="0.0342145178 8.58084209e-08 -0.00470380739" mass="0.0570828649" diaginertia="3.12409178e-05 0.000109476841 8.6299263e-05" />
+      <freejoint name="root" />
+      <site name="light_sensor_head" pos="0.115 0 0" size="0.006" rgba="1 0.95 0.3 1" />
+      <geom class="visual" name="NoseMount" mesh="nosemount" rgba="0.27 0.38 0.46 1" />
+      <geom class="visual" name="NoseCap" mesh="nosecap" rgba="0.93 0.49 0.19 1" />
+      <geom class="chassis_contact" name="proxy_NoseCap" pos="0.0788888893 7.10542736e-18 -0.000499999197" size="0.0357777782 0.01271 0.0273097668" />
+      <geom class="visual" name="BearingOuter01" mesh="bearingouter_nose" rgba="0.70 0.74 0.77 1" />
+      <geom class="visual" name="Rotor01" mesh="rotor_nose" rgba="0.70 0.74 0.77 1" />
+      <geom class="visual" name="Horn01" mesh="horn_nose" rgba="0.87 0.69 0.31 1" />
+      <geom class="visual" name="HornScrew01" mesh="hornscrew_nose" rgba="0.70 0.74 0.77 1" />
+      <geom class="visual" name="WheelRail01" mesh="wheelrail_nose" rgba="0.16 0.19 0.20 1" />
+      <geom class="visual" name="WheelScrew01" mesh="wheelscrew_nose" rgba="0.70 0.74 0.77 1" />
+      <body name="wheel_00_left" pos="0.021 -0.013131 -0.0423000011">
+        <inertial pos="0 0 0" mass="0.0019" diaginertia="2.27436561e-08 3.8306375e-08 2.27436561e-08" />
+        <joint name="spin_00_left" type="hinge" axis="0 1 0" limited="false" damping="0.00001" />
+        <geom class="visual" mesh="wheel" rgba="0.70 0.74 0.77 1" />
+        <geom name="contact_wheel_00_left" type="cylinder" size="0.00635 0.002381" zaxis="0 1 0" rgba="0 0 0 0" group="3" contype="2" conaffinity="1" friction="0.85 0.003 0.0001" />
+      </body>
+      <body name="wheel_00_right" pos="0.021 0.013131 -0.0423000011">
+        <inertial pos="0 0 0" mass="0.0019" diaginertia="2.27436561e-08 3.8306375e-08 2.27436561e-08" />
+        <joint name="spin_00_right" type="hinge" axis="0 1 0" limited="false" damping="0.00001" />
+        <geom class="visual" mesh="wheel" rgba="0.70 0.74 0.77 1" />
+        <geom name="contact_wheel_00_right" type="cylinder" size="0.00635 0.002381" zaxis="0 1 0" rgba="0 0 0 0" group="3" contype="2" conaffinity="1" friction="0.85 0.003 0.0001" />
+      </body>
+      <body name="link_01" pos="0 0 0">
+        <inertial pos="-0.0260847123 9.0625891e-07 -0.00216820236" mass="0.117187421" diaginertia="3.99800229e-05 0.000142645913 0.000114023382" />
+        <joint name="joint_01" type="hinge" axis="0 0 1" range="-0.523598776 0.523598776" damping="0.012" armature="0.00003" />
+        <geom class="visual" name="Body01" mesh="body" rgba="0.27 0.38 0.46 1" />
+        <geom class="visual" name="BearingInner01" mesh="bearinginner_nose" rgba="0.70 0.74 0.77 1" />
+        <geom class="visual" name="Housing01" mesh="housing" rgba="0.20 0.22 0.24 1" />
+        <geom class="chassis_contact" name="proxy_Housing01" pos="-0.00997200966 2.19345093e-06 -0.00252779722" size="0.0183937267 0.00821425531 0.00955734999" />
+        <geom class="visual" name="UpperCover01" mesh="uppercover" rgba="0.70 0.20 0.18 1" />
+        <geom class="visual" name="Base01" mesh="base" rgba="0.20 0.63 0.68 1" />
+        <geom class="visual" name="BearingOuter02" mesh="bearingouter" rgba="0.70 0.74 0.77 1" />
+        <geom class="visual" name="Rotor02" mesh="rotor" rgba="0.70 0.74 0.77 1" />
+        <geom class="visual" name="Horn02" mesh="horn" rgba="0.87 0.69 0.31 1" />
+        <geom class="visual" name="HornScrew02" mesh="hornscrew" rgba="0.70 0.74 0.77 1" />
+        <geom class="visual" name="WheelRail02" mesh="wheelrail" rgba="0.16 0.19 0.20 1" />
+        <geom class="visual" name="WheelScrew02" mesh="wheelscrew" rgba="0.70 0.74 0.77 1" />
+        <body name="wheel_01_left" pos="-0.0580000019 -0.013131 -0.0413000011">
+          <inertial pos="0 0 0" mass="0.0019" diaginertia="2.27436561e-08 3.8306375e-08 2.27436561e-08" />
+          <joint name="spin_01_left" type="hinge" axis="0 1 0" limited="false" damping="0.00001" />
+          <geom class="visual" mesh="wheel" rgba="0.70 0.74 0.77 1" />
+          <geom name="contact_wheel_01_left" type="cylinder" size="0.00635 0.002381" zaxis="0 1 0" rgba="0 0 0 0" group="3" contype="2" conaffinity="1" friction="0.85 0.003 0.0001" />
+        </body>
+        <body name="wheel_01_right" pos="-0.0580000019 0.013131 -0.0413000011">
+          <inertial pos="0 0 0" mass="0.0019" diaginertia="2.27436561e-08 3.8306375e-08 2.27436561e-08" />
+          <joint name="spin_01_right" type="hinge" axis="0 1 0" limited="false" damping="0.00001" />
+          <geom class="visual" mesh="wheel" rgba="0.70 0.74 0.77 1" />
+          <geom name="contact_wheel_01_right" type="cylinder" size="0.00635 0.002381" zaxis="0 1 0" rgba="0 0 0 0" group="3" contype="2" conaffinity="1" friction="0.85 0.003 0.0001" />
+        </body>
+        <body name="link_02" pos="-0.079 0 0">
+          <inertial pos="-0.0260847123 9.0625891e-07 -0.00214260235" mass="0.117187421" diaginertia="3.98291553e-05 0.000142495046 0.000114023382" />
+          <joint name="joint_02" type="hinge" axis="0 0 1" range="-0.523598776 0.523598776" damping="0.012" armature="0.00003" />
+          <geom class="visual" name="Body02" mesh="body" rgba="0.27 0.38 0.46 1" />
+          <geom class="visual" name="BearingInner02" mesh="bearinginner" rgba="0.70 0.74 0.77 1" />
+          <geom class="visual" name="Housing02" mesh="housing" rgba="0.20 0.22 0.24 1" />
+          <geom class="chassis_contact" name="proxy_Housing02" pos="-0.00997200966 2.19345093e-06 -0.00252779722" size="0.0183937267 0.00821425531 0.00955734999" />
+          <geom class="visual" name="UpperCover02" mesh="uppercover" rgba="0.70 0.20 0.18 1" />
+          <geom class="visual" name="Base02" mesh="base" rgba="0.20 0.63 0.68 1" />
+          <geom class="visual" name="BearingOuter03" mesh="bearingouter" rgba="0.70 0.74 0.77 1" />
+          <geom class="visual" name="Rotor03" mesh="rotor" rgba="0.70 0.74 0.77 1" />
+          <geom class="visual" name="Horn03" mesh="horn" rgba="0.87 0.69 0.31 1" />
+          <geom class="visual" name="HornScrew03" mesh="hornscrew" rgba="0.70 0.74 0.77 1" />
+          <geom class="visual" name="WheelRail03" mesh="wheelrail" rgba="0.16 0.19 0.20 1" />
+          <geom class="visual" name="WheelScrew03" mesh="wheelscrew" rgba="0.70 0.74 0.77 1" />
+          <body name="wheel_02_left" pos="-0.0580000019 -0.013131 -0.0413000011">
+            <inertial pos="0 0 0" mass="0.0019" diaginertia="2.27436561e-08 3.8306375e-08 2.27436561e-08" />
+            <joint name="spin_02_left" type="hinge" axis="0 1 0" limited="false" damping="0.00001" />
+            <geom class="visual" mesh="wheel" rgba="0.70 0.74 0.77 1" />
+            <geom name="contact_wheel_02_left" type="cylinder" size="0.00635 0.002381" zaxis="0 1 0" rgba="0 0 0 0" group="3" contype="2" conaffinity="1" friction="0.85 0.003 0.0001" />
+          </body>
+          <body name="wheel_02_right" pos="-0.0580000019 0.013131 -0.0413000011">
+            <inertial pos="0 0 0" mass="0.0019" diaginertia="2.27436561e-08 3.8306375e-08 2.27436561e-08" />
+            <joint name="spin_02_right" type="hinge" axis="0 1 0" limited="false" damping="0.00001" />
+            <geom class="visual" mesh="wheel" rgba="0.70 0.74 0.77 1" />
+            <geom name="contact_wheel_02_right" type="cylinder" size="0.00635 0.002381" zaxis="0 1 0" rgba="0 0 0 0" group="3" contype="2" conaffinity="1" friction="0.85 0.003 0.0001" />
+          </body>
+          <body name="link_03" pos="-0.079 0 0">
+            <inertial pos="-0.0260847123 9.0625891e-07 -0.00214260235" mass="0.117187421" diaginertia="3.98291553e-05 0.000142495046 0.000114023382" />
+            <joint name="joint_03" type="hinge" axis="0 0 1" range="-0.523598776 0.523598776" damping="0.012" armature="0.00003" />
+            <geom class="visual" name="Body03" mesh="body" rgba="0.27 0.38 0.46 1" />
+            <geom class="visual" name="BearingInner03" mesh="bearinginner" rgba="0.70 0.74 0.77 1" />
+            <geom class="visual" name="Housing03" mesh="housing" rgba="0.20 0.22 0.24 1" />
+            <geom class="chassis_contact" name="proxy_Housing03" pos="-0.00997200966 2.19345093e-06 -0.00252779722" size="0.0183937267 0.00821425531 0.00955734999" />
+            <geom class="visual" name="UpperCover03" mesh="uppercover" rgba="0.70 0.20 0.18 1" />
+            <geom class="visual" name="Base03" mesh="base" rgba="0.20 0.63 0.68 1" />
+            <geom class="visual" name="BearingOuter04" mesh="bearingouter" rgba="0.70 0.74 0.77 1" />
+            <geom class="visual" name="Rotor04" mesh="rotor" rgba="0.70 0.74 0.77 1" />
+            <geom class="visual" name="Horn04" mesh="horn" rgba="0.87 0.69 0.31 1" />
+            <geom class="visual" name="HornScrew04" mesh="hornscrew" rgba="0.70 0.74 0.77 1" />
+            <geom class="visual" name="WheelRail04" mesh="wheelrail" rgba="0.16 0.19 0.20 1" />
+            <geom class="visual" name="WheelScrew04" mesh="wheelscrew" rgba="0.70 0.74 0.77 1" />
+            <body name="wheel_03_left" pos="-0.0580000019 -0.013131 -0.0413000011">
+              <inertial pos="0 0 0" mass="0.0019" diaginertia="2.27436561e-08 3.8306375e-08 2.27436561e-08" />
+              <joint name="spin_03_left" type="hinge" axis="0 1 0" limited="false" damping="0.00001" />
+              <geom class="visual" mesh="wheel" rgba="0.70 0.74 0.77 1" />
+              <geom name="contact_wheel_03_left" type="cylinder" size="0.00635 0.002381" zaxis="0 1 0" rgba="0 0 0 0" group="3" contype="2" conaffinity="1" friction="0.85 0.003 0.0001" />
+            </body>
+            <body name="wheel_03_right" pos="-0.0580000019 0.013131 -0.0413000011">
+              <inertial pos="0 0 0" mass="0.0019" diaginertia="2.27436561e-08 3.8306375e-08 2.27436561e-08" />
+              <joint name="spin_03_right" type="hinge" axis="0 1 0" limited="false" damping="0.00001" />
+              <geom class="visual" mesh="wheel" rgba="0.70 0.74 0.77 1" />
+              <geom name="contact_wheel_03_right" type="cylinder" size="0.00635 0.002381" zaxis="0 1 0" rgba="0 0 0 0" group="3" contype="2" conaffinity="1" friction="0.85 0.003 0.0001" />
+            </body>
+            <body name="link_04" pos="-0.079 0 0">
+              <inertial pos="-0.0260847123 9.0625891e-07 -0.00214260235" mass="0.117187421" diaginertia="3.98291553e-05 0.000142495046 0.000114023382" />
+              <joint name="joint_04" type="hinge" axis="0 0 1" range="-0.523598776 0.523598776" damping="0.012" armature="0.00003" />
+              <geom class="visual" name="Body04" mesh="body" rgba="0.27 0.38 0.46 1" />
+              <geom class="visual" name="BearingInner04" mesh="bearinginner" rgba="0.70 0.74 0.77 1" />
+              <geom class="visual" name="Housing04" mesh="housing" rgba="0.20 0.22 0.24 1" />
+              <geom class="chassis_contact" name="proxy_Housing04" pos="-0.00997200966 2.19345093e-06 -0.00252779722" size="0.0183937267 0.00821425531 0.00955734999" />
+              <geom class="visual" name="UpperCover04" mesh="uppercover" rgba="0.70 0.20 0.18 1" />
+              <geom class="visual" name="Base04" mesh="base" rgba="0.20 0.63 0.68 1" />
+              <geom class="visual" name="BearingOuter05" mesh="bearingouter" rgba="0.70 0.74 0.77 1" />
+              <geom class="visual" name="Rotor05" mesh="rotor" rgba="0.70 0.74 0.77 1" />
+              <geom class="visual" name="Horn05" mesh="horn" rgba="0.87 0.69 0.31 1" />
+              <geom class="visual" name="HornScrew05" mesh="hornscrew" rgba="0.70 0.74 0.77 1" />
+              <geom class="visual" name="WheelRail05" mesh="wheelrail" rgba="0.16 0.19 0.20 1" />
+              <geom class="visual" name="WheelScrew05" mesh="wheelscrew" rgba="0.70 0.74 0.77 1" />
+              <body name="wheel_04_left" pos="-0.0580000019 -0.013131 -0.0413000011">
+                <inertial pos="0 0 0" mass="0.0019" diaginertia="2.27436561e-08 3.8306375e-08 2.27436561e-08" />
+                <joint name="spin_04_left" type="hinge" axis="0 1 0" limited="false" damping="0.00001" />
+                <geom class="visual" mesh="wheel" rgba="0.70 0.74 0.77 1" />
+                <geom name="contact_wheel_04_left" type="cylinder" size="0.00635 0.002381" zaxis="0 1 0" rgba="0 0 0 0" group="3" contype="2" conaffinity="1" friction="0.85 0.003 0.0001" />
+              </body>
+              <body name="wheel_04_right" pos="-0.0580000019 0.013131 -0.0413000011">
+                <inertial pos="0 0 0" mass="0.0019" diaginertia="2.27436561e-08 3.8306375e-08 2.27436561e-08" />
+                <joint name="spin_04_right" type="hinge" axis="0 1 0" limited="false" damping="0.00001" />
+                <geom class="visual" mesh="wheel" rgba="0.70 0.74 0.77 1" />
+                <geom name="contact_wheel_04_right" type="cylinder" size="0.00635 0.002381" zaxis="0 1 0" rgba="0 0 0 0" group="3" contype="2" conaffinity="1" friction="0.85 0.003 0.0001" />
+              </body>
+              <body name="link_05" pos="-0.079 0 0">
+                <inertial pos="-0.0260847123 9.0625891e-07 -0.00214260235" mass="0.117187421" diaginertia="3.98291553e-05 0.000142495046 0.000114023382" />
+                <joint name="joint_05" type="hinge" axis="0 0 1" range="-0.523598776 0.523598776" damping="0.012" armature="0.00003" />
+                <geom class="visual" name="Body05" mesh="body" rgba="0.27 0.38 0.46 1" />
+                <geom class="visual" name="BearingInner05" mesh="bearinginner" rgba="0.70 0.74 0.77 1" />
+                <geom class="visual" name="Housing05" mesh="housing" rgba="0.20 0.22 0.24 1" />
+                <geom class="chassis_contact" name="proxy_Housing05" pos="-0.00997200966 2.19345093e-06 -0.00252779722" size="0.0183937267 0.00821425531 0.00955734999" />
+                <geom class="visual" name="UpperCover05" mesh="uppercover" rgba="0.70 0.20 0.18 1" />
+                <geom class="visual" name="Base05" mesh="base" rgba="0.20 0.63 0.68 1" />
+                <geom class="visual" name="BearingOuter06" mesh="bearingouter" rgba="0.70 0.74 0.77 1" />
+                <geom class="visual" name="Rotor06" mesh="rotor" rgba="0.70 0.74 0.77 1" />
+                <geom class="visual" name="Horn06" mesh="horn" rgba="0.87 0.69 0.31 1" />
+                <geom class="visual" name="HornScrew06" mesh="hornscrew" rgba="0.70 0.74 0.77 1" />
+                <geom class="visual" name="WheelRail06" mesh="wheelrail" rgba="0.16 0.19 0.20 1" />
+                <geom class="visual" name="WheelScrew06" mesh="wheelscrew" rgba="0.70 0.74 0.77 1" />
+                <body name="wheel_05_left" pos="-0.0580000019 -0.013131 -0.0413000011">
+                  <inertial pos="0 0 0" mass="0.0019" diaginertia="2.27436561e-08 3.8306375e-08 2.27436561e-08" />
+                  <joint name="spin_05_left" type="hinge" axis="0 1 0" limited="false" damping="0.00001" />
+                  <geom class="visual" mesh="wheel" rgba="0.70 0.74 0.77 1" />
+                  <geom name="contact_wheel_05_left" type="cylinder" size="0.00635 0.002381" zaxis="0 1 0" rgba="0 0 0 0" group="3" contype="2" conaffinity="1" friction="0.85 0.003 0.0001" />
+                </body>
+                <body name="wheel_05_right" pos="-0.0580000019 0.013131 -0.0413000011">
+                  <inertial pos="0 0 0" mass="0.0019" diaginertia="2.27436561e-08 3.8306375e-08 2.27436561e-08" />
+                  <joint name="spin_05_right" type="hinge" axis="0 1 0" limited="false" damping="0.00001" />
+                  <geom class="visual" mesh="wheel" rgba="0.70 0.74 0.77 1" />
+                  <geom name="contact_wheel_05_right" type="cylinder" size="0.00635 0.002381" zaxis="0 1 0" rgba="0 0 0 0" group="3" contype="2" conaffinity="1" friction="0.85 0.003 0.0001" />
+                </body>
+                <body name="link_06" pos="-0.079 0 0">
+                  <inertial pos="-0.0260847123 9.0625891e-07 -0.00214260235" mass="0.117187421" diaginertia="3.98291553e-05 0.000142495046 0.000114023382" />
+                  <joint name="joint_06" type="hinge" axis="0 0 1" range="-0.523598776 0.523598776" damping="0.012" armature="0.00003" />
+                  <geom class="visual" name="Body06" mesh="body" rgba="0.27 0.38 0.46 1" />
+                  <geom class="visual" name="BearingInner06" mesh="bearinginner" rgba="0.70 0.74 0.77 1" />
+                  <geom class="visual" name="Housing06" mesh="housing" rgba="0.20 0.22 0.24 1" />
+                  <geom class="chassis_contact" name="proxy_Housing06" pos="-0.00997200966 2.19345093e-06 -0.00252779722" size="0.0183937267 0.00821425531 0.00955734999" />
+                  <geom class="visual" name="UpperCover06" mesh="uppercover" rgba="0.70 0.20 0.18 1" />
+                  <geom class="visual" name="Base06" mesh="base" rgba="0.20 0.63 0.68 1" />
+                  <geom class="visual" name="BearingOuter07" mesh="bearingouter" rgba="0.70 0.74 0.77 1" />
+                  <geom class="visual" name="Rotor07" mesh="rotor" rgba="0.70 0.74 0.77 1" />
+                  <geom class="visual" name="Horn07" mesh="horn" rgba="0.87 0.69 0.31 1" />
+                  <geom class="visual" name="HornScrew07" mesh="hornscrew" rgba="0.70 0.74 0.77 1" />
+                  <geom class="visual" name="WheelRail07" mesh="wheelrail" rgba="0.16 0.19 0.20 1" />
+                  <geom class="visual" name="WheelScrew07" mesh="wheelscrew" rgba="0.70 0.74 0.77 1" />
+                  <body name="wheel_06_left" pos="-0.0580000019 -0.013131 -0.0413000011">
+                    <inertial pos="0 0 0" mass="0.0019" diaginertia="2.27436561e-08 3.8306375e-08 2.27436561e-08" />
+                    <joint name="spin_06_left" type="hinge" axis="0 1 0" limited="false" damping="0.00001" />
+                    <geom class="visual" mesh="wheel" rgba="0.70 0.74 0.77 1" />
+                    <geom name="contact_wheel_06_left" type="cylinder" size="0.00635 0.002381" zaxis="0 1 0" rgba="0 0 0 0" group="3" contype="2" conaffinity="1" friction="0.85 0.003 0.0001" />
+                  </body>
+                  <body name="wheel_06_right" pos="-0.0580000019 0.013131 -0.0413000011">
+                    <inertial pos="0 0 0" mass="0.0019" diaginertia="2.27436561e-08 3.8306375e-08 2.27436561e-08" />
+                    <joint name="spin_06_right" type="hinge" axis="0 1 0" limited="false" damping="0.00001" />
+                    <geom class="visual" mesh="wheel" rgba="0.70 0.74 0.77 1" />
+                    <geom name="contact_wheel_06_right" type="cylinder" size="0.00635 0.002381" zaxis="0 1 0" rgba="0 0 0 0" group="3" contype="2" conaffinity="1" friction="0.85 0.003 0.0001" />
+                  </body>
+                  <body name="link_07" pos="-0.079 0 0">
+                    <inertial pos="-0.0260847123 9.0625891e-07 -0.00214260235" mass="0.117187421" diaginertia="3.98291553e-05 0.000142495046 0.000114023382" />
+                    <joint name="joint_07" type="hinge" axis="0 0 1" range="-0.523598776 0.523598776" damping="0.012" armature="0.00003" />
+                    <geom class="visual" name="Body07" mesh="body" rgba="0.27 0.38 0.46 1" />
+                    <geom class="visual" name="BearingInner07" mesh="bearinginner" rgba="0.70 0.74 0.77 1" />
+                    <geom class="visual" name="Housing07" mesh="housing" rgba="0.20 0.22 0.24 1" />
+                    <geom class="chassis_contact" name="proxy_Housing07" pos="-0.00997200966 2.19345093e-06 -0.00252779722" size="0.0183937267 0.00821425531 0.00955734999" />
+                    <geom class="visual" name="UpperCover07" mesh="uppercover" rgba="0.70 0.20 0.18 1" />
+                    <geom class="visual" name="Base07" mesh="base" rgba="0.20 0.63 0.68 1" />
+                    <geom class="visual" name="BearingOuter08" mesh="bearingouter" rgba="0.70 0.74 0.77 1" />
+                    <geom class="visual" name="Rotor08" mesh="rotor" rgba="0.70 0.74 0.77 1" />
+                    <geom class="visual" name="Horn08" mesh="horn" rgba="0.87 0.69 0.31 1" />
+                    <geom class="visual" name="HornScrew08" mesh="hornscrew" rgba="0.70 0.74 0.77 1" />
+                    <geom class="visual" name="WheelRail08" mesh="wheelrail" rgba="0.16 0.19 0.20 1" />
+                    <geom class="visual" name="WheelScrew08" mesh="wheelscrew" rgba="0.70 0.74 0.77 1" />
+                    <body name="wheel_07_left" pos="-0.0580000019 -0.013131 -0.0413000011">
+                      <inertial pos="0 0 0" mass="0.0019" diaginertia="2.27436561e-08 3.8306375e-08 2.27436561e-08" />
+                      <joint name="spin_07_left" type="hinge" axis="0 1 0" limited="false" damping="0.00001" />
+                      <geom class="visual" mesh="wheel" rgba="0.70 0.74 0.77 1" />
+                      <geom name="contact_wheel_07_left" type="cylinder" size="0.00635 0.002381" zaxis="0 1 0" rgba="0 0 0 0" group="3" contype="2" conaffinity="1" friction="0.85 0.003 0.0001" />
+                    </body>
+                    <body name="wheel_07_right" pos="-0.0580000019 0.013131 -0.0413000011">
+                      <inertial pos="0 0 0" mass="0.0019" diaginertia="2.27436561e-08 3.8306375e-08 2.27436561e-08" />
+                      <joint name="spin_07_right" type="hinge" axis="0 1 0" limited="false" damping="0.00001" />
+                      <geom class="visual" mesh="wheel" rgba="0.70 0.74 0.77 1" />
+                      <geom name="contact_wheel_07_right" type="cylinder" size="0.00635 0.002381" zaxis="0 1 0" rgba="0 0 0 0" group="3" contype="2" conaffinity="1" friction="0.85 0.003 0.0001" />
+                    </body>
+                    <body name="link_08" pos="-0.079 0 0">
+                      <inertial pos="-0.0260847123 9.0625891e-07 -0.00214260235" mass="0.117187421" diaginertia="3.98291553e-05 0.000142495046 0.000114023382" />
+                      <joint name="joint_08" type="hinge" axis="0 0 1" range="-0.523598776 0.523598776" damping="0.012" armature="0.00003" />
+                      <geom class="visual" name="Body08" mesh="body" rgba="0.27 0.38 0.46 1" />
+                      <geom class="visual" name="BearingInner08" mesh="bearinginner" rgba="0.70 0.74 0.77 1" />
+                      <geom class="visual" name="Housing08" mesh="housing" rgba="0.20 0.22 0.24 1" />
+                      <geom class="chassis_contact" name="proxy_Housing08" pos="-0.00997200966 2.19345093e-06 -0.00252779722" size="0.0183937267 0.00821425531 0.00955734999" />
+                      <geom class="visual" name="UpperCover08" mesh="uppercover" rgba="0.70 0.20 0.18 1" />
+                      <geom class="visual" name="Base08" mesh="base" rgba="0.20 0.63 0.68 1" />
+                      <geom class="visual" name="BearingOuter09" mesh="bearingouter" rgba="0.70 0.74 0.77 1" />
+                      <geom class="visual" name="Rotor09" mesh="rotor" rgba="0.70 0.74 0.77 1" />
+                      <geom class="visual" name="Horn09" mesh="horn" rgba="0.87 0.69 0.31 1" />
+                      <geom class="visual" name="HornScrew09" mesh="hornscrew" rgba="0.70 0.74 0.77 1" />
+                      <geom class="visual" name="WheelRail09" mesh="wheelrail" rgba="0.16 0.19 0.20 1" />
+                      <geom class="visual" name="WheelScrew09" mesh="wheelscrew" rgba="0.70 0.74 0.77 1" />
+                      <body name="wheel_08_left" pos="-0.0580000019 -0.013131 -0.0413000011">
+                        <inertial pos="0 0 0" mass="0.0019" diaginertia="2.27436561e-08 3.8306375e-08 2.27436561e-08" />
+                        <joint name="spin_08_left" type="hinge" axis="0 1 0" limited="false" damping="0.00001" />
+                        <geom class="visual" mesh="wheel" rgba="0.70 0.74 0.77 1" />
+                        <geom name="contact_wheel_08_left" type="cylinder" size="0.00635 0.002381" zaxis="0 1 0" rgba="0 0 0 0" group="3" contype="2" conaffinity="1" friction="0.85 0.003 0.0001" />
+                      </body>
+                      <body name="wheel_08_right" pos="-0.0580000019 0.013131 -0.0413000011">
+                        <inertial pos="0 0 0" mass="0.0019" diaginertia="2.27436561e-08 3.8306375e-08 2.27436561e-08" />
+                        <joint name="spin_08_right" type="hinge" axis="0 1 0" limited="false" damping="0.00001" />
+                        <geom class="visual" mesh="wheel" rgba="0.70 0.74 0.77 1" />
+                        <geom name="contact_wheel_08_right" type="cylinder" size="0.00635 0.002381" zaxis="0 1 0" rgba="0 0 0 0" group="3" contype="2" conaffinity="1" friction="0.85 0.003 0.0001" />
+                      </body>
+                      <body name="link_09" pos="-0.079 0 0">
+                        <inertial pos="-0.0260847123 9.0625891e-07 -0.00214260235" mass="0.117187421" diaginertia="3.98291553e-05 0.000142495046 0.000114023382" />
+                        <joint name="joint_09" type="hinge" axis="0 0 1" range="-0.523598776 0.523598776" damping="0.012" armature="0.00003" />
+                        <geom class="visual" name="Body09" mesh="body" rgba="0.27 0.38 0.46 1" />
+                        <geom class="visual" name="BearingInner09" mesh="bearinginner" rgba="0.70 0.74 0.77 1" />
+                        <geom class="visual" name="Housing09" mesh="housing" rgba="0.20 0.22 0.24 1" />
+                        <geom class="chassis_contact" name="proxy_Housing09" pos="-0.00997200966 2.19345093e-06 -0.00252779722" size="0.0183937267 0.00821425531 0.00955734999" />
+                        <geom class="visual" name="UpperCover09" mesh="uppercover" rgba="0.70 0.20 0.18 1" />
+                        <geom class="visual" name="Base09" mesh="base" rgba="0.20 0.63 0.68 1" />
+                        <geom class="visual" name="BearingOuter10" mesh="bearingouter" rgba="0.70 0.74 0.77 1" />
+                        <geom class="visual" name="Rotor10" mesh="rotor" rgba="0.70 0.74 0.77 1" />
+                        <geom class="visual" name="Horn10" mesh="horn" rgba="0.87 0.69 0.31 1" />
+                        <geom class="visual" name="HornScrew10" mesh="hornscrew" rgba="0.70 0.74 0.77 1" />
+                        <geom class="visual" name="WheelRail10" mesh="wheelrail" rgba="0.16 0.19 0.20 1" />
+                        <geom class="visual" name="WheelScrew10" mesh="wheelscrew" rgba="0.70 0.74 0.77 1" />
+                        <body name="wheel_09_left" pos="-0.0580000019 -0.013131 -0.0413000011">
+                          <inertial pos="0 0 0" mass="0.0019" diaginertia="2.27436561e-08 3.8306375e-08 2.27436561e-08" />
+                          <joint name="spin_09_left" type="hinge" axis="0 1 0" limited="false" damping="0.00001" />
+                          <geom class="visual" mesh="wheel" rgba="0.70 0.74 0.77 1" />
+                          <geom name="contact_wheel_09_left" type="cylinder" size="0.00635 0.002381" zaxis="0 1 0" rgba="0 0 0 0" group="3" contype="2" conaffinity="1" friction="0.85 0.003 0.0001" />
+                        </body>
+                        <body name="wheel_09_right" pos="-0.0580000019 0.013131 -0.0413000011">
+                          <inertial pos="0 0 0" mass="0.0019" diaginertia="2.27436561e-08 3.8306375e-08 2.27436561e-08" />
+                          <joint name="spin_09_right" type="hinge" axis="0 1 0" limited="false" damping="0.00001" />
+                          <geom class="visual" mesh="wheel" rgba="0.70 0.74 0.77 1" />
+                          <geom name="contact_wheel_09_right" type="cylinder" size="0.00635 0.002381" zaxis="0 1 0" rgba="0 0 0 0" group="3" contype="2" conaffinity="1" friction="0.85 0.003 0.0001" />
+                        </body>
+                        <body name="link_10" pos="-0.079 0 0">
+                          <inertial pos="-0.0240843583 9.10940596e-07 3.87805042e-05" mass="0.111066327" diaginertia="3.07023613e-05 0.000145672496 0.000126426661" />
+                          <joint name="joint_10" type="hinge" axis="0 0 1" range="-0.523598776 0.523598776" damping="0.012" armature="0.00003" />
+                          <geom class="visual" name="TailMount" mesh="tailmount" rgba="0.27 0.38 0.46 1" />
+                          <geom class="visual" name="TailCap" mesh="tailcap" rgba="0.93 0.49 0.19 1" />
+                          <geom class="chassis_contact" name="proxy_TailCap" pos="-0.0854988175 7.10542736e-18 -6.66308591e-10" size="0.034498912 0.01271 0.0266890915" />
+                          <geom class="visual" name="BearingInner10" mesh="bearinginner" rgba="0.70 0.74 0.77 1" />
+                          <geom class="visual" name="Housing10" mesh="housing" rgba="0.20 0.22 0.24 1" />
+                          <geom class="chassis_contact" name="proxy_Housing10" pos="-0.00997200966 2.19345093e-06 -0.00252779722" size="0.0183937267 0.00821425531 0.00955734999" />
+                          <geom class="visual" name="UpperCover10" mesh="uppercover" rgba="0.70 0.20 0.18 1" />
+                          <geom class="visual" name="Base10" mesh="base" rgba="0.20 0.63 0.68 1" />
+                        </body>
+                      </body>
+                    </body>
+                  </body>
+                </body>
+              </body>
+            </body>
+          </body>
+        </body>
+      </body>
+    </body>
+  </worldbody>
+  <actuator>
+    <position name="servo_01" joint="joint_01" kp="8" kv="0.14" ctrlrange="-0.523598776 0.523598776" forcerange="-0.65 0.65" />
+    <position name="servo_02" joint="joint_02" kp="8" kv="0.14" ctrlrange="-0.523598776 0.523598776" forcerange="-0.65 0.65" />
+    <position name="servo_03" joint="joint_03" kp="8" kv="0.14" ctrlrange="-0.523598776 0.523598776" forcerange="-0.65 0.65" />
+    <position name="servo_04" joint="joint_04" kp="8" kv="0.14" ctrlrange="-0.523598776 0.523598776" forcerange="-0.65 0.65" />
+    <position name="servo_05" joint="joint_05" kp="8" kv="0.14" ctrlrange="-0.523598776 0.523598776" forcerange="-0.65 0.65" />
+    <position name="servo_06" joint="joint_06" kp="8" kv="0.14" ctrlrange="-0.523598776 0.523598776" forcerange="-0.65 0.65" />
+    <position name="servo_07" joint="joint_07" kp="8" kv="0.14" ctrlrange="-0.523598776 0.523598776" forcerange="-0.65 0.65" />
+    <position name="servo_08" joint="joint_08" kp="8" kv="0.14" ctrlrange="-0.523598776 0.523598776" forcerange="-0.65 0.65" />
+    <position name="servo_09" joint="joint_09" kp="8" kv="0.14" ctrlrange="-0.523598776 0.523598776" forcerange="-0.65 0.65" />
+    <position name="servo_10" joint="joint_10" kp="8" kv="0.14" ctrlrange="-0.523598776 0.523598776" forcerange="-0.65 0.65" />
+  </actuator>
+</mujoco>
