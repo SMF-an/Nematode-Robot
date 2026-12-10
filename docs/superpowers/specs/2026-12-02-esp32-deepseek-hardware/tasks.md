@@ -1,0 +1,21 @@
+# Implementation Plan
+
+- [x] 1. Define the reviewed hardware experiment requirements.
+  - Record autonomous gait and remote MCP use cases, feedback limits, servo mapping, and watchdog behavior.
+  - _Requirement: Scope and acceptance criteria_
+- [x] 2. Define the reviewed ESP32/PC/MCP architecture.
+  - Specify the line protocol, tool API, Lobot feedback query, Harness registration, and staged hardware checkout.
+  - _Requirement: 1–8_
+- [x] 3. Split ESP32 firmware into independent gait and agent builds.
+  - Keep local sine motion in `main.cpp`; add agent-only protocol handling, position feedback, and heartbeat fallback in `agent_main.cpp`.
+  - Add PlatformIO source filters and a shared Lobot packet helper.
+  - _Requirement: 1–6_
+- [x] 4. Add a Python hardware MCP server for DeepSeek Harness.
+  - Add lazy COM opening, agent-firmware handshake, joint mapping/conversion, `observe` / `act` / `stop` tools, heartbeat, shutdown neutralization, and dry-run support.
+  - _Requirement: 2–7_
+- [x] 5. Document wiring, firmware selection, Harness configuration, calibration, and safe bench checkout.
+  - State that feedback reports servo angles only and explain the direct PC-to-controller script remains separate.
+  - _Requirement: 4, 7, 8_
+- [x] 6. Review the code and protocol for consistency.
+  - Check command fields, response forms, heartbeat guards, ID order, and failure behavior without running hardware.
+  - _Requirement: 1–8_

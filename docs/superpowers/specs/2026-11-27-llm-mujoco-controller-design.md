@@ -2,7 +2,7 @@
 
 ## Goal
 
-Let a Codex-like agent control the existing one-dimensional snake directly in MuJoCo. The agent observes structured numeric state and supplies all ten joint targets. No scripted sinusoidal gait or gait-parameter layer participates in this control path. The initial task is to move in the fixed world `+X` direction.
+Let a Codex-like agent control the existing one-dimensional nematode directly in MuJoCo. The agent observes structured numeric state and supplies all ten joint targets. No scripted sinusoidal gait or gait-parameter layer participates in this control path. The initial task is to move in the fixed world `+X` direction.
 
 ## Interaction model
 
@@ -30,7 +30,7 @@ The first version reports MuJoCo state directly, without sensor noise or camera 
 
 ## Runtime and files
 
-Add an isolated agent-control module under `Robotic-Snake/simulation/mujoco/` that builds on the existing `build_model_file` and actuator definitions. It must not change the behavior of the existing sinusoidal `run.py`. Provide a viewer option so the user can watch the frozen/stepped episode; headless operation should remain possible. Add only the MCP dependency needed for the local server and document how to register and launch it with an agent.
+Add an isolated agent-control module under `Nematode-Robot/simulation/mujoco/` that builds on the existing `build_model_file` and actuator definitions. It must not change the behavior of the existing sinusoidal `run.py`. Provide a viewer option so the user can watch the frozen/stepped episode; headless operation should remain possible. Add only the MCP dependency needed for the local server and document how to register and launch it with an agent.
 
 ## Scope boundaries
 
